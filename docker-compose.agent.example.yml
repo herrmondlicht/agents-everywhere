@@ -27,6 +27,8 @@ services:
       - claude-auth:/root/.claude
       - claude-code-config:/root/.config/claude-code
       - vscode-server:/root/.vscode-server
+      - opencode-auth:/root/.local/share/opencode
+      - opencode-config:/root/.config/opencode
     working_dir: /work/workspace
     command: ["sleep", "infinity"]
     tty: true
@@ -38,3 +40,5 @@ volumes:
   claude-auth:
   claude-code-config:
   vscode-server:
+  opencode-auth:
+  opencode-config:

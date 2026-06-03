@@ -71,6 +71,11 @@ RUN npm install -g @openai/codex
 RUN npm install -g @anthropic-ai/claude-code
 ENV IS_SANDBOX=1
 
+#OPENCODE CLI
+RUN curl -fsSL https://opencode.ai/install | bash
+ENV PATH="/root/.opencode/bin:/root/.local/bin:${PATH}"
+
+
 # Claude settings
 RUN mkdir -p /root/.claude
 COPY config/claude/managed-settings.json /etc/claude-code/managed-settings.json
