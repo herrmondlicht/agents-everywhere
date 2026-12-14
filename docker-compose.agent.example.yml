@@ -16,7 +16,7 @@ services:
       - CLAUDE_CODE_ALLOW_ROOT=1
     volumes:
       - .:/work
-      - __WORKSPACE_PATH__:/work/workspace
+      - __WORKSPACE_PATH__:/__WORKSPACE_PATH__:cached
       - __HOME_DIR__/.aws:/root/.aws:ro
       - __HOME_DIR__/.config/acli:/root/.config/acli-host:ro
       - __HOME_DIR__/.config/gh:/root/.config/gh:ro
@@ -29,7 +29,7 @@ services:
       - vscode-server:/root/.vscode-server
       - opencode-auth:/root/.local/share/opencode
       - opencode-config:/root/.config/opencode
-    working_dir: /work/workspace
+    working_dir: /__WORKSPACE_PATH__:cached
     command: ["sleep", "infinity"]
     tty: true
     stdin_open: true
